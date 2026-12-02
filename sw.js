@@ -1,7 +1,7 @@
 // L'Annexe : garde l'app sur le téléphone pour qu'elle s'ouvre sans réseau.
-// Les livres ne passent jamais par ici : ils vivent dans le téléphone (IndexedDB).
-const VERSION = "annexe-1";
-const COQUILLE = ["./", "index.html", "app.js", "manifest.webmanifest",
+// Seule la page d'accueil est gardée ; l'adresse de la Bibliothèque est toujours redemandée.
+const VERSION = "annexe-2";
+const COQUILLE = ["./", "index.html", "manifest.webmanifest",
   "icones/icone-192.png", "icones/icone-512.png", "icones/icone-maskable-512.png",
   "icones/apple-touch-icon.png", "icones/favicon.png"];
 
@@ -18,7 +18,8 @@ self.addEventListener("activate", (e) => {
 // Cache d'abord (hors ligne garanti), puis rafraîchit en douce quand le réseau est là.
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== "GET" || u.origin !== self.location.origin || u.pathname.endsWith("adresse.json")) return;
   e.respondWith(caches.open(VERSION).then(async (c) => {
     const cle = req.mode === "navigate" ? "index.html" : req;
     const garde = await c.match(cle, { ignoreSearch: true });

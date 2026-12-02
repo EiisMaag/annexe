@@ -1,7 +1,7 @@
 # L'Annexe
 
-L'app de poche de La Bibliothèque : une app web installable (iPhone et Android) pour lire
-et chercher dans ses livres, même hors ligne.
+L'app web de La Bibliothèque pour le téléphone (iPhone et Android, à ajouter à l'écran d'accueil).
+Elle ouvre le Grand Hall du PC : mondes, livres et questions au Conservateur.
 
-Ce dépôt ne contient que l'app. Aucun livre n'est ici : ils arrivent sur le téléphone dans
-un fichier préparé par le PC (`annexe_mobile.py`) et restent dans le téléphone.
+Ce dépôt ne contient que la porte d'entrée. Aucun livre n'est ici : ils restent sur le PC.
+Seuls les téléphones appairés depuis le PC (QR code) peuvent entrer.
